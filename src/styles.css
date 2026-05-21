@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&family=Nunito:wght@800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #2a2340;
+  background: #ffffff;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-full bg-candy-pink px-6 py-4 text-base font-black text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-candy-purple focus:outline-none focus:ring-4 focus:ring-pink-200;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-full border-2 border-candy-ink/10 bg-white px-6 py-4 text-base font-black text-candy-ink shadow transition hover:-translate-y-0.5 hover:border-candy-yellow hover:bg-candy-yellow focus:outline-none focus:ring-4 focus:ring-yellow-100;
+  }
+
+  .section-kicker {
+    @apply inline-flex rounded-full bg-candy-mint/35 px-4 py-2 text-sm font-black uppercase tracking-wide text-candy-purple;
+  }
+
+  .section-title {
+    @apply mt-4 font-display text-4xl font-black leading-tight text-candy-ink sm:text-5xl;
+  }
+
+  .category-pill {
+    @apply inline-flex shrink-0 items-center gap-2 rounded-full border-2 border-pink-100 bg-white px-5 py-3 text-sm font-black text-candy-ink transition hover:border-candy-pink hover:text-candy-pink;
+  }
+
+  .category-pill span {
+    @apply rounded-full bg-pink-50 px-2 py-0.5 text-xs text-candy-pink;
+  }
+
+  .category-pill-active {
+    @apply border-candy-pink bg-candy-pink text-white shadow-pop;
+  }
+
+  .category-pill-active span {
+    @apply bg-white/20 text-white;
+  }
+}
+
+.confetti {
+  position: absolute;
+  width: 9px;
+  height: 14px;
+  border-radius: 999px;
+  opacity: 0.55;
+  transform: rotate(18deg);
+  animation: floaty 5s ease-in-out infinite;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(18deg);
+  }
+  50% {
+    transform: translateY(-16px) rotate(54deg);
+  }
+}
