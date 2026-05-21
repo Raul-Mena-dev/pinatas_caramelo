@@ -32,7 +32,7 @@ const categoryLabels = {
   SNOPPY: 'Snoopy',
   VARIOS: 'Varios',
   "90'S": "90's",
-  GENERAL: 'Pinatas destacadas',
+  GENERAL: 'Piñatas destacadas',
 };
 
 function normalizePath(path) {
@@ -53,7 +53,7 @@ function getCategory(path) {
 }
 
 function getFileName(path) {
-  return normalizePath(path).split('/').at(-1) ?? 'pinata';
+  return normalizePath(path).split('/').at(-1) ?? 'piñata';
 }
 
 function makeTitle(category, fileName, index) {

@@ -29,7 +29,7 @@ const navItems = [
 const services = [
   {
     icon: WandSparkles,
-    title: 'Pinatas personalizadas',
+    title: 'Piñatas personalizadas',
     copy: 'Personajes, numeros, tematicas y detalles hechos a pedido.',
   },
   {
@@ -40,7 +40,7 @@ const services = [
   {
     icon: PackageCheck,
     title: 'Paquetes completos',
-    copy: 'Opciones listas para combinar pinata, relleno y accesorios.',
+    copy: 'Opciones listas para combinar piñata, relleno y accesorios.',
   },
 ];
 
@@ -111,7 +111,7 @@ function MediaCard({ item, className = '' }) {
         </div>
         <a
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-candy-pink text-white shadow-pop transition hover:-translate-y-0.5 hover:bg-candy-purple"
-          href={getWhatsAppUrl(`Hola, quiero informacion sobre una pinata tipo ${item.categoryLabel}.`)}
+          href={getWhatsAppUrl(`Hola, quiero informacion sobre una piñata tipo ${item.categoryLabel}.`)}
           aria-label={`Pedir informacion sobre ${item.title}`}
         >
           <MessageCircle size={20} />
@@ -207,7 +207,7 @@ function Hero() {
         >
           <div className="mb-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-black text-candy-purple shadow">
             <Sparkles size={18} className="text-candy-pink" />
-            Pinatas hechas a mano para fiestas inolvidables
+            Piñatas hechas a mano para fiestas inolvidables
           </div>
           <h1 className="font-display text-5xl font-black leading-[0.98] text-candy-ink sm:text-6xl lg:text-7xl">
             {business.name}
@@ -349,7 +349,7 @@ function Catalog() {
         <div className="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <span className="section-kicker">Catalogo real</span>
-            <h2 className="section-title">Explora pinatas por tema</h2>
+            <h2 className="section-title">Explora piñatas por tema</h2>
             <p className="mt-4 max-w-2xl text-base font-semibold leading-7 text-candy-ink/65">
               Encuentra ideas por personaje, numero, tendencia o paquete, y pide una
               version adaptada a tu celebracion.
@@ -413,7 +413,7 @@ function Services() {
             <span className="section-kicker">Servicios</span>
             <h2 className="section-title">Todo para una fiesta con personalidad</h2>
             <p className="mt-5 text-lg font-semibold leading-8 text-candy-ink/70">
-              Desde una pinata de personaje hasta un paquete completo, la idea es
+              Desde una piñata de personaje hasta un paquete completo, la idea es
               ayudarte a resolver rapido y con un resultado bonito.
             </p>
           </div>
@@ -450,11 +450,11 @@ function Packages() {
             <span className="section-kicker">Paquetes</span>
             <h2 className="section-title">Arma la fiesta sin complicarte</h2>
             <p className="mt-5 text-lg font-semibold leading-8 text-candy-ink/70">
-              Combina pinata, dulces y accesorios segun el numero de invitados. Se puede
+              Combina piñata, dulces y accesorios segun el numero de invitados. Se puede
               ajustar al presupuesto y al tema de la celebracion.
             </p>
             <div className="mt-7 grid gap-3">
-              {['Pinata personalizada', 'Dulces surtidos', 'Decoracion y extras'].map((item) => (
+              {['Piñata personalizada', 'Dulces surtidos', 'Decoracion y extras'].map((item) => (
                 <div key={item} className="flex items-center gap-3 font-extrabold text-candy-ink">
                   <span className="grid h-9 w-9 place-items-center rounded-full bg-candy-mint">
                     <Gift size={18} />
@@ -505,7 +505,7 @@ function Process() {
             Proceso
           </span>
           <h2 className="mt-5 font-display text-4xl font-black sm:text-5xl">
-            Pedir tu pinata es directo y claro
+            Pedir tu piñata es directo y claro
           </h2>
         </div>
         <div className="grid gap-4 md:grid-cols-4">
