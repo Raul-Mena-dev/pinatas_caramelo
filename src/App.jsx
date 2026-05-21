@@ -191,7 +191,8 @@ function Header() {
 }
 
 function Hero() {
-  const heroCover = heroImages[0];
+  const [selectedHero, setSelectedHero] = useState(heroImages[0]);
+  const thumbnailImages = heroImages.slice(0, 5);
 
   return (
     <section className="relative isolate overflow-hidden bg-white">
@@ -249,7 +250,7 @@ function Hero() {
           transition={{ duration: 0.7, delay: 0.1 }}
           className="relative"
         >
-          {heroCover ? (
+          {selectedHero ? (
             <div className="relative mx-auto max-w-[640px]">
               <div className="absolute -left-5 top-10 z-10 rounded-[1.5rem] bg-white px-4 py-3 shadow-soft">
                 <div className="flex items-center gap-2 text-sm font-black text-candy-ink">
@@ -257,19 +258,35 @@ function Hero() {
                   Personalizadas
                 </div>
               </div>
-              <img
+              <motion.img
+                key={selectedHero.id}
+                initial={{ opacity: 0.75, scale: 0.985 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25 }}
                 className="aspect-[4/5] w-full rounded-[2.5rem] object-cover shadow-soft"
-                src={heroCover.src}
-                alt="Pinata personalizada destacada"
+                src={selectedHero.src}
+                alt={selectedHero.title}
               />
               <div className="absolute -bottom-6 right-2 grid w-[78%] grid-cols-4 gap-2 rounded-[1.75rem] bg-white p-3 shadow-soft sm:right-8">
-                {heroImages.slice(1, 5).map((item) => (
-                  <img
+                {thumbnailImages.map((item) => (
+                  <button
                     key={item.id}
-                    className="aspect-square rounded-2xl object-cover"
-                    src={item.src}
-                    alt={item.title}
-                  />
+                    className={`aspect-square overflow-hidden rounded-2xl border-[3px] transition focus:outline-none focus:ring-4 focus:ring-candy-yellow ${
+                      selectedHero.id === item.id
+                        ? 'border-candy-pink shadow-pop'
+                        : 'border-transparent hover:border-candy-yellow'
+                    }`}
+                    type="button"
+                    onClick={() => setSelectedHero(item)}
+                    aria-label={`Mostrar ${item.title}`}
+                    aria-pressed={selectedHero.id === item.id}
+                  >
+                    <img
+                      className="h-full w-full object-cover"
+                      src={item.src}
+                      alt=""
+                    />
+                  </button>
                 ))}
               </div>
             </div>
